@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Categories - Vidiyal TV</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: #4b0d22;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: #8f1738;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .header a:hover {
+            background: #b51f48;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #4b0d22;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* ================= ADD CATEGORY ================= */
+
+        .add-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .add-box h3 {
+            color: #4b0d22;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .category-form {
+            display: flex;
+            gap: 15px;
+        }
+
+        .category-form input {
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .category-form input:focus {
+            border-color: #8f1738;
+        }
+
+        .category-form button {
+            background: #8f1738;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .category-form button:hover {
+            background: #4b0d22;
+        }
+
+        /* ================= CATEGORY LIST ================= */
+
+        .category-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .category-box h3 {
+            color: #4b0d22;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4b0d22;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #faf3f6;
+        }
+
+        .number {
+            width: 100px;
+        }
+
+        .category-name {
+            font-weight: bold;
+            color: #4b0d22;
+        }
+
+        /* ================= EMPTY MESSAGE ================= */
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* ================= FLASH MESSAGE ================= */
+
+        .message {
+            background: #e8f7ee;
+            color: #18743a;
+            padding: 12px 18px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 50px;
+            background: #4b0d22;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer h3 {
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .category-form {
+                flex-direction: column;
+            }
+
+            .category-form button {
+                width: 100%;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <h1>VIDIYAL TV</h1>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Admin Dashboard
+    </a>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <div class="page-title">
+
+        <h2>Manage Categories</h2>
+
+        <p>
+            Add and view news categories for Vidiyal TV
+        </p>
+
+    </div>
+
+
+    <!-- ================= FLASH MESSAGE ================= -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- ================= ADD CATEGORY ================= -->
+
+    <div class="add-box">
+
+        <h3>Add New Category</h3>
+
+        <form
+            action="{{ url_for('admin_categories') }}"
+            method="POST"
+            class="category-form"
+        >
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter category name"
+                required
+            >
+
+            <button type="submit">
+                + Add Category
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= CATEGORY LIST ================= -->
+
+    <div class="category-box">
+
+        <h3>Available Categories</h3>
+
+
+        {% if categories %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th class="number">
+                        ID
+                    </th>
+
+                    <th>
+                        Category Name
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for category in categories %}
+
+                <tr>
+
+                    <td>
+                        {{ category.id }}
+                    </td>
+
+                    <td class="category-name">
+                        {{ category.name }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            No categories available yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>VIDIYAL TV</h3>
+
+    <p>
+        News • Live TV • Videos • Programs • Current Affairs
+    </p>
+
+    <p>
+        © 2026 Vidiyal TV Official Web Application
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

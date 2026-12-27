@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Videos - Vidiyal TV</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<header class="simple-header">
+
+    <a href="{{ url_for('home') }}">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Vidiyal TV">
+
+    </a>
+
+</header>
+
+
+<div class="page-container">
+
+    <h1>
+        Vidiyal TV Videos
+    </h1>
+
+
+    {% if videos_data %}
+
+        <div class="content-grid">
+
+            {% for item in videos_data %}
+
+                <div class="content-card">
+
+                    <h2>
+                        {{ item[1] }}
+                    </h2>
+
+                    <p>
+                        {{ item[2] }}
+                    </p>
+
+                    <a
+                        href="{{ item[3] }}"
+                        target="_blank"
+                        class="watch-btn">
+
+                        Watch Video
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            No videos available currently.
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+</body>
+
+</html>

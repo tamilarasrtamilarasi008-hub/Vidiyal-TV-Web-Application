@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #202428,
+        #454b50
+    );
+
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   LOGIN PAGE
+===================================== */
+
+.login-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* =====================================
+   LOGIN BOX
+===================================== */
+
+.login-box {
+
+    width: 400px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+
+    text-align: center;
+}
+
+
+.admin-box {
+
+    border-top: 5px solid #e63946;
+}
+
+
+/* =====================================
+   LOGO
+===================================== */
+
+.logo {
+
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+
+.login-box h1 {
+
+    font-size: 28px;
+
+    color: #202428;
+
+    margin-bottom: 8px;
+}
+
+
+.login-box h2 {
+
+    font-size: 22px;
+
+    color: #555;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-group {
+
+    text-align: left;
+
+    margin-bottom: 18px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-weight: bold;
+
+    color: #333;
+
+    margin-bottom: 7px;
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+
+.form-group input:focus {
+
+    outline: none;
+
+    border-color: #e63946;
+
+    box-shadow:
+        0 0 4px rgba(230, 57, 70, 0.3);
+}
+
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    background-color: #e63946;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+}
+
+
+.login-button:hover {
+
+    background-color: #c82333;
+}
+
+
+/* =====================================
+   ERROR
+===================================== */
+
+.error-message {
+
+    background-color: #ffe5e5;
+
+    color: #c00000;
+
+    border: 1px solid #ffb3b3;
+
+    padding: 10px;
+
+    border-radius: 6px;
+
+    margin-bottom: 18px;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   LINKS
+===================================== */
+
+.login-links {
+
+    margin-top: 22px;
+
+    line-height: 1.8;
+}
+
+
+.login-links a {
+
+    color: #e63946;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+.login-links a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 500px) {
+
+    .login-box {
+
+        width: 100%;
+
+        padding: 30px 20px;
+    }
+
+}

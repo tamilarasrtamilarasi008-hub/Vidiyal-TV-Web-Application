@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - Vidiyal TV</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="register-page">
+
+        <div class="register-container">
+
+            <!-- Vidiyal TV Logo -->
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Vidiyal TV Logo"
+                 class="register-logo">
+
+            <!-- Page Title -->
+            <h1>Create Account</h1>
+
+            <p class="register-subtitle">
+                Register for Vidiyal TV
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="register-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- Registration Form -->
+            <form method="POST"
+                  action="{{ url_for('register') }}"
+                  class="register-form">
+
+                <!-- Name -->
+                <div class="register-form-group">
+
+                    <label for="name">
+                        Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="register-form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+
+                <!-- Phone -->
+                <div class="register-form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number"
+                           required>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="register-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create password"
+                           required>
+
+                </div>
+
+
+                <!-- Register Button -->
+                <button type="submit"
+                        class="register-button">
+
+                    REGISTER
+
+                </button>
+
+            </form>
+
+
+            <!-- Login Link -->
+            <p class="login-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+            </p>
+
+
+            <!-- Back Button -->
+            <a href="{{ url_for('role') }}"
+               class="back-role">
+
+                ← Back to Role Selection
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

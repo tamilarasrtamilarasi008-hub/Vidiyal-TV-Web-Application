@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vidiyal TV - Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* ================= HOME PAGE IMAGE ================= */
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 550px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("{{ url_for('static', filename='images/home.png.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+
+            text-align: center;
+
+            color: white;
+
+            padding: 40px 20px;
+
+            max-width: 900px;
+        }
+
+
+        .home-logo-box {
+            margin-bottom: 20px;
+        }
+
+
+        .home-logo {
+            width: 150px;
+            height: 150px;
+
+            object-fit: contain;
+
+            background: white;
+
+            padding: 10px;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .hero-content h1 {
+            font-size: 45px;
+
+            margin: 15px 0;
+
+            text-shadow:
+                2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+
+        .hero-content p {
+            font-size: 20px;
+
+            margin-bottom: 30px;
+
+            text-shadow:
+                1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+
+        .get-started-btn {
+            display: inline-block;
+
+            background: #0066cc;
+
+            color: white;
+
+            padding: 14px 30px;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .get-started-btn:hover {
+            background: #004c99;
+
+            transform: scale(1.05);
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+
+            .hero-section {
+                min-height: 500px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .home-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="main-header">
+
+    <div class="header-container">
+
+
+        <!-- Logo -->
+
+        <a href="{{ url_for('index') }}"
+           class="header-logo-link">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png.png') }}"
+                alt="Vidiyal TV Logo"
+                class="header-logo">
+
+        </a>
+
+
+        <!-- Navigation -->
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('news') }}">
+                News
+            </a>
+
+            <a href="{{ url_for('programs') }}">
+                Programs
+            </a>
+
+            <a href="{{ url_for('videos') }}">
+                Videos
+            </a>
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+
+        <!-- Main Logo -->
+
+        <div class="home-logo-box">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png.png') }}"
+                alt="Vidiyal TV Logo"
+                class="home-logo">
+
+        </div>
+
+
+        <h1>
+            Welcome to Vidiyal TV
+        </h1>
+
+
+        <p>
+            News, Current Affairs, Public Opinion,
+            Interviews, Debates and More
+        </p>
+
+
+        <a
+            href="{{ url_for('role') }}"
+            class="get-started-btn">
+
+            GET STARTED
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LATEST NEWS ================= -->
+
+<section class="section latest-news">
+
+    <div class="section-heading">
+
+        <h2>
+            Latest News
+        </h2>
+
+        <p>
+            Stay updated with the latest news and information.
+        </p>
+
+    </div>
+
+
+    <div class="news-grid">
+
+
+        <!-- News Card 1 -->
+
+        <div class="news-card">
+
+            <div class="news-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/news1.jpg') }}"
+                    alt="Latest News">
+
+            </div>
+
+
+            <div class="news-content">
+
+                <span class="card-label">
+                    NEWS
+                </span>
+
+                <h3>
+                    Latest News
+                </h3>
+
+                <p>
+                    Read the latest news and updates
+                    from Vidiyal TV.
+                </p>
+
+                <a href="{{ url_for('news') }}">
+                    Read More →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- News Card 2 -->
+
+        <div class="news-card">
+
+            <div class="news-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/news2.jpg') }}"
+                    alt="News Updates">
+
+            </div>
+
+
+            <div class="news-content">
+
+                <span class="card-label">
+                    UPDATES
+                </span>
+
+                <h3>
+                    News Updates
+                </h3>
+
+                <p>
+                    Get important current affairs
+                    and public updates.
+                </p>
+
+                <a href="{{ url_for('news') }}">
+                    Read More →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- News Card 3 -->
+
+        <div class="news-card">
+
+            <div class="news-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/news3.jpg') }}"
+                    alt="Current Affairs">
+
+            </div>
+
+
+            <div class="news-content">
+
+                <span class="card-label">
+                    CURRENT AFFAIRS
+                </span>
+
+                <h3>
+                    Current Affairs
+                </h3>
+
+                <p>
+                    Explore important topics
+                    and current affairs.
+                </p>
+
+                <a href="{{ url_for('news') }}">
+                    Read More →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= PROGRAMS SECTION ================= -->
+
+<section class="section programs-section">
+
+    <div class="section-heading">
+
+        <h2>
+            Vidiyal TV Programs
+        </h2>
+
+        <p>
+            Explore our programs, videos and schedules.
+        </p>
+
+    </div>
+
+
+    <div class="program-grid">
+
+
+        <!-- Live TV -->
+
+        <div class="program-card">
+
+            <div class="program-icon">
+                📺
+            </div>
+
+            <h3>
+                Live TV
+            </h3>
+
+            <p>
+                Watch Vidiyal TV live streaming.
+            </p>
+
+            <a href="{{ url_for('index') }}">
+                Watch Live
+            </a>
+
+        </div>
+
+
+
+        <!-- Video Gallery -->
+
+        <div class="program-card">
+
+            <div class="program-icon">
+                🎬
+            </div>
+
+            <h3>
+                Video Gallery
+            </h3>
+
+            <p>
+                Watch interviews, debates and other videos.
+            </p>
+
+            <a href="{{ url_for('videos') }}">
+                View Videos
+            </a>
+
+        </div>
+
+
+
+        <!-- Program Schedule -->
+
+        <div class="program-card">
+
+            <div class="program-icon">
+                📅
+            </div>
+
+            <h3>
+                Program Schedule
+            </h3>
+
+            <p>
+                Check upcoming programs and timings.
+            </p>
+
+            <a href="{{ url_for('programs') }}">
+                View Schedule
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= START SECTION ================= -->
+
+<section class="start-section">
+
+    <div class="start-content">
+
+        <h2>
+            Explore Vidiyal TV
+        </h2>
+
+        <p>
+            Access news, programs, videos
+            and other Vidiyal TV content.
+        </p>
+
+        <a
+            href="{{ url_for('role') }}"
+            class="get-started-btn">
+
+            GET STARTED
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+
+        <!-- Footer Logo -->
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png.png') }}"
+            alt="Vidiyal TV Logo"
+            class="footer-logo">
+
+
+        <p>
+            Vidiyal TV Official Website
+        </p>
+
+
+        <p class="copyright">
+            © 2026 Vidiyal TV. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+</body>
+
+</html>

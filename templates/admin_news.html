@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin - News Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f7fc;
+        }
+
+        .admin-header {
+            background: #0066cc;
+            color: white;
+            padding: 18px 30px;
+        }
+
+        .admin-header-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .admin-nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .page-title p {
+            color: #666;
+        }
+
+        .message {
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .news-form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.10);
+
+            margin-bottom: 40px;
+        }
+
+        .news-form-container h3 {
+            margin-top: 0;
+            color: #0066cc;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #0066cc;
+        }
+
+        .form-group textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .add-news-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+            border-radius: 7px;
+
+            background: #0066cc;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .add-news-btn:hover {
+            background: #004f9e;
+        }
+
+        .news-list-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.10);
+        }
+
+        .news-list-container h3 {
+            margin-top: 0;
+            color: #0066cc;
+            margin-bottom: 25px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            padding: 22px;
+            margin-bottom: 20px;
+
+            background: #fafafa;
+        }
+
+        .news-card h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+
+            font-size: 22px;
+            color: #222;
+        }
+
+        .category {
+            display: inline-block;
+
+            background: #0066cc;
+            color: white;
+
+            padding: 5px 10px;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            margin-bottom: 12px;
+        }
+
+        .news-content {
+            color: #444;
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+        }
+
+        .video-link {
+            margin-top: 15px;
+        }
+
+        .video-link a {
+            color: #0066cc;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .video-link a:hover {
+            text-decoration: underline;
+        }
+
+        .news-date {
+            margin-top: 12px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .action-buttons {
+            margin-top: 20px;
+
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+
+            padding: 9px 16px;
+
+            border-radius: 6px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #28a745;
+        }
+
+        .edit-btn:hover {
+            background: #218838;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .no-news {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+        }
+
+        @media (max-width: 700px) {
+
+            .admin-header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .admin-nav {
+                justify-content: center;
+            }
+
+            .page-container {
+                width: 94%;
+            }
+
+            .news-form-container,
+            .news-list-container {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="admin-header">
+
+    <div class="admin-header-container">
+
+        <h1>Vidiyal TV - Admin</h1>
+
+        <nav class="admin-nav">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_news') }}">
+                News
+            </a>
+
+            <a href="{{ url_for('admin_programs') }}">
+                Programs
+            </a>
+
+            <a href="{{ url_for('admin_videos') }}">
+                Videos
+            </a>
+
+            <a href="{{ url_for('admin_feedback') }}">
+                Feedback
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="page-container">
+
+    <div class="page-title">
+
+        <h2>News Management</h2>
+
+        <p>
+            Add, edit and delete Vidiyal TV news.
+        </p>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ADD NEWS -->
+
+    <div class="news-form-container">
+
+        <h3>Add News</h3>
+
+        <form method="POST"
+              action="{{ url_for('admin_news') }}">
+
+            <div class="form-group">
+
+                <label for="title">
+                    News Title
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter news title"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                </label>
+
+                <input
+                    type="text"
+                    id="category"
+                    name="category"
+                    placeholder="Example: Politics, Tamil Nadu, India">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="content">
+                    News Content
+                </label>
+
+                <textarea
+                    id="content"
+                    name="content"
+                    placeholder="Enter complete news content"
+                    required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="video_url">
+                    Video URL
+                </label>
+
+                <input
+                    type="url"
+                    id="video_url"
+                    name="video_url"
+                    placeholder="Enter YouTube video URL">
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="add-news-btn">
+
+                ADD NEWS
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- NEWS LIST -->
+
+    <div class="news-list-container">
+
+        <h3>Added News</h3>
+
+
+        {% if news %}
+
+            {% for item in news %}
+
+                <div class="news-card">
+
+                    {% if item.category %}
+
+                        <span class="category">
+                            {{ item.category }}
+                        </span>
+
+                    {% endif %}
+
+
+                    <h4>
+                        {{ item.title }}
+                    </h4>
+
+
+                    <div class="news-content">
+
+                        {{ item.content }}
+
+                    </div>
+
+
+                    {% if item.video_url %}
+
+                        <div class="video-link">
+
+                            🎥
+                            <a
+                                href="{{ item.video_url }}"
+                                target="_blank">
+
+                                Watch News Video
+
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if item.created_at %}
+
+                        <div class="news-date">
+
+                            Published:
+                            {{ item.created_at }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="action-buttons">
+
+                        <a
+                            href="{{ url_for('edit_news', news_id=item.id) }}"
+                            class="edit-btn">
+
+                            Edit
+
+                        </a>
+
+
+                        <a
+                            href="{{ url_for('delete_news', news_id=item.id) }}"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this news?');">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-news">
+
+                No news has been added yet.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <p>
+            Vidiyal TV Official Website
+        </p>
+
+        <p class="copyright">
+            © 2026 Vidiyal TV. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>

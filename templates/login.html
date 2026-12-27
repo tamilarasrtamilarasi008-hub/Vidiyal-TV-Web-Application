@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vidiyal TV - User Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* ================= BODY BACKGROUND ================= */
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("{{ url_for('static', filename='images/user_login.png.png') }}");
+
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .main-header {
+            background: rgba(0, 102, 204, 0.95);
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-title {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .main-nav a:hover {
+            color: #ffeb3b;
+        }
+
+
+        /* ================= LOGIN SECTION ================= */
+
+        .login-section {
+            min-height: calc(100vh - 180px);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 50px 20px;
+        }
+
+
+        /* ================= LOGIN BOX ================= */
+
+        .login-container {
+            width: 90%;
+            max-width: 450px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.30);
+
+            text-align: center;
+        }
+
+
+        /* ================= TITLE ================= */
+
+        .login-container h1 {
+            margin-top: 0;
+
+            color: #0066cc;
+
+            font-size: 32px;
+        }
+
+        .login-subtitle {
+            color: #555;
+
+            font-size: 17px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* ================= FORM ================= */
+
+        .login-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 13px;
+
+            box-sizing: border-box;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #0066cc;
+
+            box-shadow:
+                0 0 5px rgba(0, 102, 204, 0.25);
+        }
+
+
+        /* ================= LOGIN BUTTON ================= */
+
+        .login-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #0066cc;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #004c99;
+        }
+
+
+        /* ================= REGISTER ================= */
+
+        .register-text {
+            margin-top: 25px;
+
+            color: #555;
+        }
+
+        .register-text a {
+            color: #0066cc;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= BACK ================= */
+
+        .back-text {
+            margin-top: 20px;
+        }
+
+        .back-text a {
+            color: #0066cc;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .back-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .main-footer {
+            background: rgba(0, 102, 204, 0.95);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        .main-footer p {
+            margin: 5px;
+        }
+
+        .copyright {
+            font-size: 14px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .header-container {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .main-nav {
+                gap: 12px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .login-container {
+                width: 90%;
+
+                padding: 30px 20px;
+            }
+
+            .login-container h1 {
+                font-size: 28px;
+            }
+
+            body {
+                background-attachment: scroll;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="main-header">
+
+    <div class="header-container">
+
+        <div class="site-title">
+            Vidiyal TV
+        </div>
+
+
+        <nav class="main-nav">
+
+            <!-- FIXED: home → index -->
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('news') }}">
+                News
+            </a>
+
+            <a href="{{ url_for('programs') }}">
+                Programs
+            </a>
+
+            <a href="{{ url_for('videos') }}">
+                Videos
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= LOGIN SECTION ================= -->
+
+<section class="login-section">
+
+    <div class="login-container">
+
+
+        <h1>
+            User Login
+        </h1>
+
+
+        <p class="login-subtitle">
+            Login to access Vidiyal TV
+        </p>
+
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST"
+              action="{{ url_for('login') }}"
+              class="login-form">
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+
+            </div>
+
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                LOGIN
+
+            </button>
+
+        </form>
+
+
+
+        <!-- REGISTER -->
+
+        <p class="register-text">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        </p>
+
+
+
+        <!-- BACK -->
+
+        <p class="back-text">
+
+            <a href="{{ url_for('role') }}">
+                ← Back to Role Selection
+            </a>
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <p>
+            Vidiyal TV Official Website
+        </p>
+
+        <p class="copyright">
+            © 2026 Vidiyal TV. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

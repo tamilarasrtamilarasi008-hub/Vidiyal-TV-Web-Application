@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Vidiyal TV</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             class="login-logo"
+             alt="Vidiyal TV Logo">
+
+        <h1>Create Account</h1>
+
+        <p>Register for Vidiyal TV</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Name</label>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+
+            <label>Phone</label>
+
+            <input type="text"
+                   name="phone"
+                   placeholder="Enter your phone number"
+                   required>
+
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Create password"
+                   required>
+
+
+            <button type="submit">
+                REGISTER
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+        <a href="{{ url_for('role') }}">
+            ← Back to Role Selection
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vidiyal TV - News</title>
+
+
+    <style>
+
+        /* ================= BODY / FULL PAGE IMAGE ================= */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("{{ url_for('static', filename='images/NEWS.png.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: rgba(0, 102, 204, 0.92);
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 17px;
+        }
+
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: 30px auto;
+
+            padding-bottom: 30px;
+        }
+
+
+        /* ================= BACK BUTTON ================= */
+
+        .back {
+            display: inline-block;
+
+            background: #333;
+            color: white;
+
+            padding: 10px 18px;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            margin-bottom: 25px;
+        }
+
+        .back:hover {
+            background: #555;
+        }
+
+
+        /* ================= NEWS CARD ================= */
+
+        .news-card {
+            background: rgba(255, 255, 255, 0.96);
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .news-card h2 {
+            color: #0066cc;
+
+            margin-top: 12px;
+
+            line-height: 1.5;
+        }
+
+
+        /* ================= CATEGORY ================= */
+
+        .category {
+            display: inline-block;
+
+            background: #0066cc;
+
+            color: white;
+
+            padding: 6px 12px;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            color: #333;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* ================= WATCH BUTTON ================= */
+
+        .watch-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            background: #e60000;
+
+            color: white;
+
+            padding: 11px 20px;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            font-weight: bold;
+        }
+
+
+        .watch-btn:hover {
+            background: #b00000;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: rgba(0, 102, 204, 0.95);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+            margin-top: 20px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .news-card {
+                padding: 20px;
+            }
+
+            .news-card h2 {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h1>
+        Vidiyal TV News
+    </h1>
+
+    <p>
+        Latest News and Updates
+    </p>
+
+</div>
+
+
+
+<!-- ================= NEWS CONTENT ================= -->
+
+<div class="container">
+
+
+    <!-- BACK BUTTON -->
+
+    <a
+        href="{{ url_for('index') }}"
+        class="back">
+
+        ← Back to Home
+
+    </a>
+
+
+
+    <!-- ================= NEWS 1 ================= -->
+
+    <div class="news-card">
+
+        <span class="category">
+            News
+        </span>
+
+        <h2>
+            Latest Vidiyal TV News Update
+        </h2>
+
+        <p class="content">
+            Watch the latest news and political updates
+            from Vidiyal TV.
+        </p>
+
+        <a
+            href="https://youtu.be/zVjl67Q7jgM?si=syhKdtDxpV_MbWld"
+            target="_blank"
+            class="watch-btn">
+
+            ▶ Watch Video
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= NEWS 2 ================= -->
+
+    <div class="news-card">
+
+        <span class="category">
+            Politics
+        </span>
+
+        <h2>
+            தமிழ்த்தாய் வாழ்த்து விவகாரம்..! மோடிக்கு எதிராக விஜயின் நிலை என்ன?
+        </h2>
+
+        <p class="content">
+            Watch the Vidiyal TV video for the latest
+            political discussion and updates related
+            to the issue.
+        </p>
+
+        <a
+            href="https://youtu.be/bCAqcj67-h8?si=yZMo9e0WQucb1yz3"
+            target="_blank"
+            class="watch-btn">
+
+            ▶ Watch Video
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= NEWS 3 ================= -->
+
+    <div class="news-card">
+
+        <span class="category">
+            Interview
+        </span>
+
+        <h2>
+            மாநில உரிமை பறிபோகிறதா?
+            மத்திய அரசின் செயல்பாடுகள் குறித்து
+            தோழர் தியாகு பரபரப்பு பேட்டி
+        </h2>
+
+        <p class="content">
+            Watch the special interview and discussion
+            on state rights and the activities of the
+            central government.
+        </p>
+
+        <a
+            href="https://youtu.be/Ho5oCkNVX2M?si=uL49U-s2m1Bf1tyr"
+            target="_blank"
+            class="watch-btn">
+
+            ▶ Watch Video
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= ADMIN NEWS ================= -->
+
+    {% if news %}
+
+        {% for item in news %}
+
+            <div class="news-card">
+
+                {% if item.category %}
+
+                    <span class="category">
+                        {{ item.category }}
+                    </span>
+
+                {% endif %}
+
+
+                <h2>
+                    {{ item.title }}
+                </h2>
+
+
+                <p class="content">
+                    {{ item.content }}
+                </p>
+
+
+                {% if item.video_url %}
+
+                    <a
+                        href="{{ item.video_url }}"
+                        target="_blank"
+                        class="watch-btn">
+
+                        ▶ Watch Video
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        Vidiyal TV Official Website
+    </p>
+
+    <p>
+        © 2026 Vidiyal TV. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
